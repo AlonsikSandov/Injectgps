@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        PERMISOS:
+        - INTERNET: para que la UI pueda mostrar mapa (opcional)
+        - READ_EXTERNAL_STORAGE: leer config desde /sdcard si se usa ese método
+        No se pide ACCESS_MOCK_LOCATION — ese es exactamente el permiso que evitamos.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <application
+        android:allowBackup="false"
+        android:label="GPS Injector"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AppCompat.DayNight.DarkActionBar">
+
+        <!--
+            METADATOS REQUERIDOS POR XPOSED/LSPOSED.
+            Sin estas entradas el framework no reconoce el módulo.
+        -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="Inyecta coordenadas GPS sin pasar por el API de mock location" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+
+        <!-- UI para configurar coordenadas -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="GPS Injector">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
